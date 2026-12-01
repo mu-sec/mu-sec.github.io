@@ -9,7 +9,7 @@ author_profile: true
   <li class="publication-item">
     <p class="publication-title">"Tap" Without Tapping: A Tag Discovery Forgery Attack on Android NFC</p>
     <p class="publication-authors"><strong>Yilin Li</strong>, Jianliang Wu, Chaoshun Zuo, Qingchuan Zhao, Xiaofeng Liu, Xiangpu Song, Chengyu Hu, and Shanqing Guo.</p>
-    <p class="publication-venue"><span class="rank-label">CCF-A</span>In Proceedings of the 35th USENIX Security Symposium (USENIX Security '26), Baltimore, MD, USA, August 2026.</p>
+    <p class="publication-venue"><span class="rank-label">CCF-A</span>In Proceedings of the 35th USENIX Security Symposium (USENIX Security '26), Baltimore, MD, USA, August 2026, pp. 2561-2579.</p>
   </li>
 
   <li class="publication-item">

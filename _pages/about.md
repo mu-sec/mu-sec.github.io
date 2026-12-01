@@ -11,15 +11,5 @@ author_profile: true
 
   <p>My research focuses on mobile and systems security. I study security issues in real-world mobile platforms, applications, device ecosystems, and underground cybercrime ecosystems through program analysis, empirical measurement, and vulnerability discovery.</p>
 
-  <p>I am also interested in embedded systems security and AI for Security, especially LLM-assisted vulnerability discovery. I welcome conversations with researchers and students who share these interests.</p>
+  <p>I am also interested in embedded systems security and AI for security, especially LLM-assisted vulnerability discovery. I contributed support for context-specific authentication to <a href="https://github.com/OP-TEE/optee_os/pull/8172">OP-TEE's PKCS#11 implementation</a>. I am happy to hear from researchers and students working on related problems.</p>
 </div>
-
-## Research Interests
-
-<ul class="research-interests">
-  <li>Mobile and systems security</li>
-  <li>Embedded systems security</li>
-  <li>Program analysis and vulnerability discovery</li>
-  <li>Empirical measurement of real-world mobile ecosystems</li>
-  <li>AI for Security and LLM-assisted vulnerability discovery</li>
-</ul>
