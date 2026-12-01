@@ -4,3 +4,6 @@ main:
 
   - title: "Discovered CVEs"
     url: /cves/
+
+  - title: "Open Source"
+    url: /open-source/
