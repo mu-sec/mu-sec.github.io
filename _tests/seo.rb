@@ -44,8 +44,11 @@ descriptions = paths.map do |path|
     person = profile&.fetch("mainEntity", {}) || {}
     check.call(site && site["url"] == base + "/", "Missing site identity")
     check.call(person["@type"] == "Person" && person["email"] == "mailto:" + config.dig("author", "email"), "Inconsistent profile contact")
-    orcid = doc.at_css('.sidebar a[href^="https://orcid.org/"]')&.[]("href")
-    check.call(orcid && person.fetch("sameAs", []).include?(orcid), "ORCID missing or inconsistent")
+    %w[orcid googlescholar].each do |field|
+      url = config.dig("author", field)
+      visible = doc.css('.sidebar a[rel="me"]').any? { |a| a["href"] == url }
+      check.call(url && visible && person.fetch("sameAs", []).include?(url), "#{field} missing or inconsistent")
+    end
   elsif path == "/publications/"
     papers = schemas.select { |s| s["@type"] == "ScholarlyArticle" }
     check.call(papers.map { |p| p["headline"] } == doc.css(".publication-title").map(&:text), "Paper metadata differs from visible list")

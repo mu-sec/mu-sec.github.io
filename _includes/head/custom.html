@@ -57,8 +57,9 @@
           "url": "https://cst.qd.sdu.edu.cn/wlkjanxyen/"
         },
         "sameAs": [
-          {{ site.author.github | prepend: 'https://github.com/' | jsonify }}{% if site.author.orcid %},
-          {{ site.author.orcid | jsonify }}{% endif %}
+          {{ site.author.github | prepend: 'https://github.com/' | jsonify }}
+          {% if site.author.orcid %}, {{ site.author.orcid | jsonify }}{% endif %}
+          {% if site.author.googlescholar %}, {{ site.author.googlescholar | jsonify }}{% endif %}
         ],
         "knowsAbout": ["Systems security", "Mobile security", "Robotic systems security", "Program analysis", "Empirical measurement", "AI for security"],
         "description": {{ site.description | jsonify }}
