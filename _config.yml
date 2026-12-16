@@ -3,7 +3,7 @@ site_theme: "default"
 title: "Yilin Li / Homepage"
 title_separator: "-"
 name: &name "Yilin Li (李溢林)"
-description: "Yilin Li (李溢林) is a Ph.D. student at Shandong University studying mobile and systems security, including Android NFC and illicit payments in mobile apps."
+description: "Yilin Li (李溢林) is a Ph.D. student at Shandong University. His research focuses on systems security, with a particular interest in mobile and robotic systems."
 url: https://mu-sec.github.io
 baseurl: ""
 repository: "mu-sec/mu-sec.github.io"
