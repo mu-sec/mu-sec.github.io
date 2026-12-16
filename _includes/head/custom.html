@@ -3,8 +3,7 @@
 <!-- start custom head snippets -->
 
 <!-- Support for Academicons -->
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"></noscript>
+<link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}">
 
 <!-- Support for Font Awesome -->
  <link rel="preload" href="{{ base_path }}/assets/css/fontawesome.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -18,65 +17,54 @@
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
-<meta name="author" content="Yilin Li (李溢林)"/>
-<meta name="keywords" content="Yilin Li, 李溢林, Li Yilin, Shandong University, mobile security, systems security, vulnerability discovery, CVE-2026-0081, Android NFC, program analysis, empirical measurement, embedded systems security, AI for Security"/>
-
 {% if page.url == "/" %}
+{% assign home_url = '/' | absolute_url %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://mu-sec.github.io/",
-  "name": "Yilin Li (李溢林)",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://mu-sec.github.io/#person",
-    "name": "Yilin Li",
-    "alternateName": ["李溢林", "Li Yilin"],
-    "url": "https://mu-sec.github.io/",
-    "image": "https://mu-sec.github.io/images/headshot.png",
-    "email": [
-      "mailto:202217060@mail.sdu.edu.cn",
-      "mailto:yilinli.mu@gmail.com",
-      "mailto:liyilin22@mail.sdu.edu.cn"
-    ],
-    "jobTitle": "Ph.D. Student",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "Shandong University",
-      "url": "https://www.sdu.edu.cn/"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ home_url | append: '#website' | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "alternateName": [{{ site.author.publication_name | jsonify }}, "李溢林"]
     },
-    "memberOf": {
-      "@type": "EducationalOrganization",
-      "name": "School of Cyber Science and Technology, Shandong University"
-    },
-    "knowsAbout": [
-      "Mobile Security",
-      "Systems Security",
-      "Embedded Systems Security",
-      "Program Analysis",
-      "Empirical Measurement",
-      "Vulnerability Discovery",
-      "AI for Security",
-      "LLM-assisted Vulnerability Discovery"
-    ],
-    "sameAs": [
-      "https://github.com/mu-sec"
-    ],
-    "subjectOf": [
-      {
-        "@type": "WebPage",
-        "name": "Android security acknowledgements",
-        "url": "https://source.android.com/docs/security/overview/acknowledgements"
-      },
-      {
-        "@type": "WebPage",
-        "name": "CVE-2026-0081",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0081"
+    {
+      "@type": "ProfilePage",
+      "@id": {{ home_url | append: '#profile' | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "isPartOf": { "@id": {{ home_url | append: '#website' | jsonify }} },
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ home_url | append: '#person' | jsonify }},
+        "name": {{ site.author.publication_name | jsonify }},
+        "alternateName": ["李溢林", "Li Yilin"],
+        "url": {{ home_url | jsonify }},
+        "image": {{ site.author.avatar | prepend: '/images/' | absolute_url | jsonify }},
+        "email": {{ site.author.email | prepend: 'mailto:' | jsonify }},
+        "jobTitle": "Ph.D. Student",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Shandong University",
+          "alternateName": "山东大学",
+          "url": "https://www.sdu.edu.cn/"
+        },
+        "memberOf": {
+          "@type": "EducationalOrganization",
+          "name": "School of Cyber Science and Technology, Shandong University",
+          "url": "https://cst.qd.sdu.edu.cn/wlkjanxyen/"
+        },
+        "sameAs": [
+          {{ site.author.github | prepend: 'https://github.com/' | jsonify }}{% if site.author.orcid %},
+          {{ site.author.orcid | jsonify }}{% endif %}
+        ],
+        "knowsAbout": ["Mobile security", "Systems security", "Program analysis", "Embedded systems security", "AI for security"],
+        "description": {{ site.description | jsonify }}
       }
-    ],
-    "description": "Yilin Li (李溢林) is a Ph.D. student at Shandong University advised by Prof. Shanqing Guo. His research focuses on mobile and systems security, program analysis, empirical measurement, and vulnerability discovery."
-  }
+    }
+  ]
 }
 </script>
 {% endif %}

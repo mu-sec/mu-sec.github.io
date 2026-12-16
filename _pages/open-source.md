@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Open Source Contributions"
+description: "Yilin Li's contributions to OP-TEE include PKCS#11 context-specific authentication and the accompanying tests, with links to both merged pull requests."
 permalink: /open-source/
 author_profile: true
 ---

@@ -46,6 +46,10 @@
   line-height: 1.35;
 }
 
+.publication-item {
+  scroll-margin-top: $masthead-height;
+}
+
 .publication-authors strong {
   color: var(--global-text-color);
   font-weight: 700;

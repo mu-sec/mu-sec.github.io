@@ -2,12 +2,11 @@
 title: "Sitemap"
 permalink: /sitemap/
 author_profile: false
+noindex: true
+sitemap: false
 ---
 
-{% include base_path %}
-
-{% for page in site.pages %}
-  {% if page.title %}
-* [{{ page.title }}]({{ page.url | prepend: base_path }})
-  {% endif %}
+{% assign pages = site.html_pages | where_exp: "entry", "entry.sitemap != false" %}
+{% for entry in pages %}
+* [{{ entry.title }}]({{ entry.url | absolute_url }})
 {% endfor %}

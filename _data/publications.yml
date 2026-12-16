@@ -1,0 +1,28 @@
+- id: shadowpay
+  title: "ShadowPay: Uncovering Transaction-Level Money Laundering in the Mobile Underground Economy"
+  authors: [Yilin Li, Chaoshun Zuo, Qinsheng Hou, Pengcheng Ren, Xiaofeng Liu, Shanqing Guo, Jianliang Wu, Haixin Duan, Qingchuan Zhao]
+  venue: "IEEE Transactions on Information Forensics and Security (TIFS)"
+  details: "Early Access"
+  published_on: "2026-12-15"
+  rank: CCF-A
+  doi: 10.1109/TIFS.2026.3763635
+  publisher: IEEE
+
+- id: android-nfc
+  conference: true
+  title: '"Tap" Without Tapping: A Tag Discovery Forgery Attack on Android NFC'
+  authors: [Yilin Li, Jianliang Wu, Chaoshun Zuo, Qingchuan Zhao, Xiaofeng Liu, Xiangpu Song, Chengyu Hu, Shanqing Guo]
+  venue: "Proceedings of the 35th USENIX Security Symposium (USENIX Security '26)"
+  details: "Baltimore, MD, USA, August 2026, pp. 2561-2579"
+  rank: CCF-A
+
+- id: residential-proxies
+  conference: true
+  title: "An Extensive Study of Residential Proxies in China"
+  authors: [Mingshuo Yang, Yunnan Yu, Xianghang Mi, Shujun Tang, Shanqing Guo, Yilin Li, Xiaofeng Zheng, Haixin Duan]
+  venue: "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS '22)"
+  details: "Los Angeles, CA, USA, November 2022, pp. 3049-3062"
+  rank: CCF-A
+  doi: 10.1145/3548606.3559377
+  publisher: ACM
+  pdf: https://xianghang.me/files/ccs2022_rpaas_china.pdf

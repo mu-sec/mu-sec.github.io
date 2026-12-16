@@ -3,25 +3,66 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+description: "Research by Yilin Li on mobile and systems security, including ShadowPay (IEEE TIFS), Android NFC (USENIX Security), and residential proxies (ACM CCS)."
 ---
 
 <ol class="publication-list">
-  <li class="publication-item">
-    <p class="publication-title">ShadowPay: Uncovering Transaction-Level Money Laundering in the Mobile Underground Economy</p>
-    <p class="publication-authors"><strong>Yilin Li</strong>, Chaoshun Zuo, Qinsheng Hou, Pengcheng Ren, Xiaofeng Liu, Shanqing Guo, Jianliang Wu, Haixin Duan, and Qingchuan Zhao.</p>
-    <p class="publication-venue"><span class="rank-label">CCF-A</span>IEEE Transactions on Information Forensics and Security (TIFS), accepted.</p>
+  {% for paper in site.data.publications %}
+  <li class="publication-item" id="{{ paper.id }}">
+    <p class="publication-title">{{ paper.title | escape }}</p>
+    <p class="publication-authors">
+      {%- for author in paper.authors -%}
+        {%- unless forloop.first -%}
+          {%- if paper.authors.size > 2 or forloop.last == false -%},{%- endif -%}
+          {% if forloop.last %} and {% else %} {% endif %}
+        {%- endunless -%}
+        {%- if author == site.author.publication_name -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+      {%- endfor -%}.
+    </p>
+    <p class="publication-venue">
+      {%- if paper.rank %}<span class="rank-label">{{ paper.rank }}</span> {% endif -%}
+      {% if paper.conference %}In {% endif %}{{ paper.venue | escape }}, {{ paper.details | escape }}{% if paper.published_on %}, <time datetime="{{ paper.published_on }}">{{ paper.published_on | date: "%B %-d, %Y" }}</time>{% endif %}.
+    </p>
+    {% if paper.doi or paper.pdf %}
+    <p class="publication-links">
+      {% if paper.doi %}[<a href="https://doi.org/{{ paper.doi }}">{{ paper.publisher | default: "DOI" }}</a>]{% endif %}
+      {% if paper.pdf %}[<a href="{{ paper.pdf | escape }}">PDF</a>]{% endif %}
+    </p>
+    {% endif %}
   </li>
-
-  <li class="publication-item">
-    <p class="publication-title">"Tap" Without Tapping: A Tag Discovery Forgery Attack on Android NFC</p>
-    <p class="publication-authors"><strong>Yilin Li</strong>, Jianliang Wu, Chaoshun Zuo, Qingchuan Zhao, Xiaofeng Liu, Xiangpu Song, Chengyu Hu, and Shanqing Guo.</p>
-    <p class="publication-venue"><span class="rank-label">CCF-A</span>In Proceedings of the 35th USENIX Security Symposium (USENIX Security '26), Baltimore, MD, USA, August 2026, pp. 2561-2579.</p>
-  </li>
-
-  <li class="publication-item">
-    <p class="publication-title">An Extensive Study of Residential Proxies in China</p>
-    <p class="publication-authors">Mingshuo Yang, Yunnan Yu, Xianghang Mi, Shujun Tang, Shanqing Guo, <strong>Yilin Li</strong>, Xiaofeng Zheng, and Haixin Duan.</p>
-    <p class="publication-venue"><span class="rank-label">CCF-A</span>In Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS '22), Los Angeles, CA, USA, November 2022, pp. 3049-3062.</p>
-    <p class="publication-links">[<a href="https://doi.org/10.1145/3548606.3559377">ACM</a>] [<a href="https://xianghang.me/files/ccs2022_rpaas_china.pdf">PDF</a>]</p>
-  </li>
+  {% endfor %}
 </ol>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% for paper in site.data.publications %}
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ page.url | absolute_url | append: '#' | append: paper.id | jsonify }},
+      "headline": {{ paper.title | jsonify }},
+      "isPartOf": { "@type": "{% if paper.conference %}Book{% else %}Periodical{% endif %}", "name": {{ paper.venue | jsonify }} },
+      {% if paper.published_on %}
+      "datePublished": {{ paper.published_on | jsonify }},
+      {% endif %}
+      {% if paper.doi %}
+      "sameAs": {{ paper.doi | prepend: 'https://doi.org/' | jsonify }},
+      {% endif %}
+      "author": [
+        {% for author in paper.authors %}
+        {
+          "@type": "Person",
+          {% if author == site.author.publication_name %}
+          "@id": {{ '/' | absolute_url | append: '#person' | jsonify }},
+          "url": {{ '/' | absolute_url | jsonify }},
+          {% endif %}
+          "name": {{ author | jsonify }}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
