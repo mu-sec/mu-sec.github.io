@@ -55,6 +55,38 @@
   font-weight: 700;
 }
 
+.publication-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+
+  > div {
+    flex: 1 1 24rem;
+    min-width: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.35rem;
+  }
+}
+
+.publication-badges {
+  display: inline-flex;
+  gap: 6px;
+  max-width: 100%;
+
+  img {
+    min-width: 0;
+    height: auto;
+    align-self: center;
+  }
+}
+
 .publication-venue,
 .cve-meta {
   color: #6f777d;

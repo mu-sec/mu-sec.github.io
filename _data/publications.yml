@@ -18,6 +18,15 @@
   publisher_url: https://www.usenix.org/conference/usenixsecurity26/presentation/li-yilin
   publisher: USENIX
   pdf: https://www.usenix.org/system/files/usenixsecurity26-li-yilin.pdf
+  artifact_appendix: "https://www.usenix.org/system/files/usenixsecurity26-artifact-li-yilin.pdf#page=2"
+  badge_label: "All three USENIX artifact evaluation badges"
+  badges:
+    - name: Artifacts Available
+      image: usenix-ae-available.png
+    - name: Artifacts Functional
+      image: usenix-ae-functional.png
+    - name: Results Reproduced
+      image: usenix-ae-reproduced.png
 
 - id: residential-proxies
   conference: true

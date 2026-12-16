@@ -19,16 +19,31 @@ description: "Research by Yilin Li on mobile and systems security, including Sha
         {%- if author == site.author.publication_name -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
       {%- endfor -%}.
     </p>
-    <p class="publication-venue">
-      {%- if paper.rank %}<span class="rank-label">{{ paper.rank }}</span> {% endif -%}
-      {% if paper.conference %}In {% endif %}{{ paper.venue | escape }}, {{ paper.details | escape }}{% if paper.published_on %}, <time datetime="{{ paper.published_on }}">{{ paper.published_on | date: "%B %-d, %Y" }}</time>{% endif %}.
-    </p>
-    {% if paper.publisher_url or paper.pdf %}
-    <p class="publication-links">
-      {% if paper.publisher_url %}[<a href="{{ paper.publisher_url | escape }}">{{ paper.publisher | default: "Publisher" | escape }}</a>]{% endif %}
-      {% if paper.pdf %}[<a href="{{ paper.pdf | escape }}">PDF</a>]{% endif %}
-    </p>
-    {% endif %}
+    <div class="publication-details">
+      <div>
+        <p class="publication-venue">
+          {%- if paper.rank %}<span class="rank-label">{{ paper.rank }}</span> {% endif -%}
+          {% if paper.conference %}In {% endif %}{{ paper.venue | escape }}, {{ paper.details | escape }}{% if paper.published_on %}, <time datetime="{{ paper.published_on }}">{{ paper.published_on | date: "%B %-d, %Y" }}</time>{% endif %}.
+        </p>
+        {% if paper.publisher_url or paper.pdf or paper.artifact_appendix %}
+        <p class="publication-links">
+          {% if paper.publisher_url %}[<a href="{{ paper.publisher_url | escape }}">{{ paper.publisher | default: "Publisher" | escape }}</a>]{% endif %}
+          {% if paper.pdf %}[<a href="{{ paper.pdf | escape }}">PDF</a>]{% endif %}
+          {% if paper.artifact_appendix %}[<a href="{{ paper.artifact_appendix | escape }}">Artifact Appendix</a>]{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      {% if paper.badges %}
+      {% assign badge_names = paper.badges | map: 'name' | join: ', ' %}
+      <a class="publication-badges" href="{{ paper.artifact_appendix | escape }}"
+         title="{{ paper.badge_label | escape }}: {{ badge_names | escape }}"
+         aria-label="{{ paper.badge_label | escape }}: {{ badge_names | escape }} (Artifact Appendix)">
+        {% for badge in paper.badges %}
+        <img src="{{ badge.image | prepend: '/images/' | relative_url }}" width="76" height="76" alt="{{ badge.name | escape }}">
+        {% endfor %}
+      </a>
+      {% endif %}
+    </div>
   </li>
   {% endfor %}
 </ol>
@@ -48,6 +63,9 @@ description: "Research by Yilin Li on mobile and systems security, including Sha
       {% endif %}
       {% if paper.publisher_url %}
       "sameAs": {{ paper.publisher_url | jsonify }},
+      {% endif %}
+      {% if paper.badges %}
+      "award": {{ paper.badges | map: 'name' | jsonify }},
       {% endif %}
       "author": [
         {% for author in paper.authors %}

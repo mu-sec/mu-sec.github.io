@@ -54,6 +54,11 @@ descriptions = paths.map do |path|
       authors = paper.fetch("author")
       check.call(authors.all? { |a| entry.at_css(".publication-authors").text.include?(a["name"]) }, "Author missing from visible paper")
       check.call(authors.one? { |a| a["@id"] == base + "/#person" }, "Paper not linked to profile")
+      badges = entry.css(".publication-badges img")
+      check.call(badges.map { |img| img["alt"] } == paper.fetch("award", []), "Artifact badges differ from publication metadata")
+      badges.each do |img|
+        check.call(File.file?(File.join(root, img["src"].to_s)), "Missing badge image for #{img['alt']}")
+      end
     end
   end
   description
