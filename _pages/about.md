@@ -6,7 +6,7 @@ author_profile: true
 ---
 
 <div class="profile-intro">
-  <p>Hi, I&rsquo;m Yilin! I&rsquo;m a Ph.D. student in the <a href="https://cst.qd.sdu.edu.cn/wlkjanxyen/">School of Cyber Science and Technology</a> at Shandong University, advised by Prof. <a href="https://faculty.sdu.edu.cn/guoshanqing/en/index.htm">Shanqing Guo</a>. I expect to graduate in July 2027.</p>
+  <p>Hi, I&rsquo;m Yilin! I&rsquo;m a Ph.D. student in the <a href="https://cst.qd.sdu.edu.cn/wlkjanxyen/">School of Cyber Science and Technology</a> at Shandong University, advised by Prof. <a href="https://sduiseclab.github.io/">Shanqing Guo</a>. I expect to graduate in July 2027.</p>
 
   <p>My research focuses on systems security, with a particular interest in mobile and robotic systems. I combine program analysis and empirical measurement to study security problems in real-world systems.</p>
 
