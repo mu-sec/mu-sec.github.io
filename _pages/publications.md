@@ -23,9 +23,9 @@ description: "Research by Yilin Li on mobile and systems security, including Sha
       {%- if paper.rank %}<span class="rank-label">{{ paper.rank }}</span> {% endif -%}
       {% if paper.conference %}In {% endif %}{{ paper.venue | escape }}, {{ paper.details | escape }}{% if paper.published_on %}, <time datetime="{{ paper.published_on }}">{{ paper.published_on | date: "%B %-d, %Y" }}</time>{% endif %}.
     </p>
-    {% if paper.doi or paper.pdf %}
+    {% if paper.publisher_url or paper.pdf %}
     <p class="publication-links">
-      {% if paper.doi %}[<a href="https://doi.org/{{ paper.doi }}">{{ paper.publisher | default: "DOI" }}</a>]{% endif %}
+      {% if paper.publisher_url %}[<a href="{{ paper.publisher_url | escape }}">{{ paper.publisher | default: "Publisher" | escape }}</a>]{% endif %}
       {% if paper.pdf %}[<a href="{{ paper.pdf | escape }}">PDF</a>]{% endif %}
     </p>
     {% endif %}
@@ -46,8 +46,8 @@ description: "Research by Yilin Li on mobile and systems security, including Sha
       {% if paper.published_on %}
       "datePublished": {{ paper.published_on | jsonify }},
       {% endif %}
-      {% if paper.doi %}
-      "sameAs": {{ paper.doi | prepend: 'https://doi.org/' | jsonify }},
+      {% if paper.publisher_url %}
+      "sameAs": {{ paper.publisher_url | jsonify }},
       {% endif %}
       "author": [
         {% for author in paper.authors %}

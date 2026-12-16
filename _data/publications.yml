@@ -5,7 +5,7 @@
   details: "Early Access"
   published_on: "2026-12-15"
   rank: CCF-A
-  doi: 10.1109/TIFS.2026.3763635
+  publisher_url: https://doi.org/10.1109/TIFS.2026.3763635
   publisher: IEEE
 
 - id: android-nfc
@@ -15,6 +15,9 @@
   venue: "Proceedings of the 35th USENIX Security Symposium (USENIX Security '26)"
   details: "Baltimore, MD, USA, August 2026, pp. 2561-2579"
   rank: CCF-A
+  publisher_url: https://www.usenix.org/conference/usenixsecurity26/presentation/li-yilin
+  publisher: USENIX
+  pdf: https://www.usenix.org/system/files/usenixsecurity26-li-yilin.pdf
 
 - id: residential-proxies
   conference: true
@@ -23,6 +26,6 @@
   venue: "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS '22)"
   details: "Los Angeles, CA, USA, November 2022, pp. 3049-3062"
   rank: CCF-A
-  doi: 10.1145/3548606.3559377
+  publisher_url: https://doi.org/10.1145/3548606.3559377
   publisher: ACM
   pdf: https://xianghang.me/files/ccs2022_rpaas_china.pdf
